@@ -1,0 +1,54 @@
+# 🧠 Quix Backend Challenge - Configuración Cloudflare Workers
+# Autor: Oscar Macías
+
+name = "quix-backend-challenge"
+main = "src/index.ts"
+compatibility_date = "2024-10-25"
+compatibility_flags = ["nodejs_compat"] # habilita compatibilidad pg y librerías node
+
+# ====== 🌐 CONFIGURACIÓN BASE ======
+account_id = "TU_ACCOUNT_ID_AQUI"        # <--- reemplázalo con tu ID real de Cloudflare
+workers_dev = true                       # habilita entorno dev
+usage_model = "bundled"
+
+# ====== ⚙️ VARIABLES DE ENTORNO ======
+[vars]
+DATABASE_URL = "postgres://user:password@neon-host/dbname"
+JWT_SECRET = "supersecret"
+APP_ENV = "development"
+
+# ====== 💬 COLAS (Queues) ======
+[[queues.producers]]
+queue = "tweet-queue"
+binding = "TWEET_QUEUE"
+
+[[queues.consumers]]
+queue = "tweet-queue"
+max_batch_size = 10
+max_retries = 5
+dead_letter_queue = "tweet-queue-dlq"
+# Puedes tener un worker dedicado para la cola:
+# script = "src/queueConsumer.ts"
+# o puedes empaquetarlo con el main si lo registras manualmente
+
+[[queues.consumers]]
+queue = "tweet-queue-dlq"
+dead_letter_queue = true
+max_batch_size = 5
+max_retries = 3
+
+# ====== 🧩 LOCAL TEST CONFIG ======
+# Permite correr wrangler dev sin cuenta activa
+[env.local]
+vars = { DATABASE_URL = "postgres://user:password@localhost:5432/test_db" }
+
+# ====== 🚀 PRODUCCIÓN ======
+[env.production]
+vars = {
+  DATABASE_URL = "postgres://user:password@neon-prod-db/neondb",
+  JWT_SECRET = "prodsecret",
+  APP_ENV = "production"
+}
+routes = [
+  { pattern = "api.quix-oscar.workers.dev", custom_domain = false }
+]

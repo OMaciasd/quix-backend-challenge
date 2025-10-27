@@ -1,0 +1,26 @@
+{
+  "name": "quix-backend-challenge",
+  "version": "1.0.0",
+  "description": "Prueba técnica Quix - Backend Challenge (Cloudflare Workers + Queues + NeonDB + Hono)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts",
+    "build": "wrangler build"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "pg": "^8.11.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241025.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0",
+    "wrangler": "^3.76.0",
+    "eslint": "^9.5.0",
+    "@types/node": "^20.11.0"
+  }
+}
